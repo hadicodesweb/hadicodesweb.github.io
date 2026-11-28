@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadi Codes Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2218%22 fill=%22%236b0f1a%22/%3E%3Cpath d=%22M21 17v30M43 17v30M21 32h22%22 stroke=%22%23fff%22 stroke-width=%2210%22 stroke-linecap=%22round%22 fill=%22none%22/%3E%3Cpath d=%22M52 7l1.6 4.4L58 13l-4.4 1.6L52 19l-1.6-4.4L46 13l4.4-1.6z%22 fill=%22%23fff%22/%3E%3Ccircle cx=%2212%22 cy=%2252%22 r=%222.6%22 fill=%22%23fff%22/%3E%3C/svg%3E">
+<meta name="theme-color" content="#5a0f1f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bur:#5a0f1f;--deep:#3b0813;--iv:#f7f0e4;--iv2:#efe3cf;--card:#fffaf1;--ink:#2a0a10;--mut:#6b4a4f;--line:#dcc8ad;--soft:#ecd9c6;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--iv);color:var(--ink);font:16px/1.6 "Manrope",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Syne",system-ui,sans-serif;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px);font-weight:800}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);font-size:17px;max-width:58ch}
+nav{position:sticky;top:0;z-index:20;background:var(--iv);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font:800 22px "Syne",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;letter-spacing:-.03em}
+.logo i{width:32px;height:32px;border-radius:9px;background:var(--bur);color:var(--iv);display:grid;place-items:center;font-style:normal;font-size:17px}
+.links{display:flex;gap:26px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mut);font-weight:600}
+.links a:hover{color:var(--bur)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 22px;border-radius:4px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--card);color:var(--ink);box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--ink)}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--bur);outline-offset:4px}
+.btn.main{background:var(--bur);color:var(--iv)}
+.btn.wa{background:var(--wa);color:#062b14}
+.top{background:var(--bur);color:var(--iv);border-bottom:2px solid var(--ink)}
+.top .btn{border-color:var(--deep);box-shadow:4px 4px 0 var(--deep)}
+.top .btn:hover{box-shadow:6px 6px 0 var(--deep)}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:center;max-width:1240px;margin:0 auto;padding:clamp(32px,4vw,64px) max(5vw,16px) clamp(44px,5vw,80px)}
+.hero h1{font-size:clamp(42px,6vw,80px);font-weight:800}
+.hero h1 span{display:block;color:var(--soft);font:500 clamp(16px,1.5vw,19px)/1.5 "Manrope",sans-serif;letter-spacing:0;margin-top:18px}
+.hero .lead{margin:22px 0 30px;color:var(--soft)}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:32px;flex-wrap:wrap;margin-top:36px;color:var(--soft);padding-top:22px;border-top:1px solid rgba(247,240,228,.25)}
+.facts b{display:block;color:var(--iv);font:800 24px "Syne",sans-serif}
+.scene{position:relative;height:min(560px,62vw);min-height:360px;perspective:1400px;display:grid;place-items:center}
+.glow{position:absolute;inset:14% 10%;background:radial-gradient(closest-side,rgba(247,240,228,.22),transparent);filter:blur(30px)}
+.stack{position:relative;width:min(420px,72%);aspect-ratio:16/11;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-36deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.layer{position:absolute;inset:0;transform-style:preserve-3d;animation:float 6s ease-in-out infinite}
+.layer:nth-child(2){animation-delay:-1.5s}.layer:nth-child(3){animation-delay:-3s}.layer:nth-child(4){animation-delay:-4.5s}
+@keyframes float{50%{translate:0 0 14px}}
+.frame{position:absolute;inset:0;border-radius:10px;overflow:hidden;border:2px solid var(--deep);box-shadow:-26px 36px 44px rgba(30,0,8,.45);background:#111}
+.bar{height:9%;background:var(--iv);display:flex;align-items:center;gap:4%;padding:0 4%}
+.bar i{width:3%;aspect-ratio:1;border-radius:50%;background:#cdb9a0}
+.bar u{flex:1;height:38%;border-radius:9px;background:var(--iv2);text-decoration:none}
+.site{position:absolute;inset:9% 0 0 0;padding:7%;display:flex;flex-direction:column;gap:6%}
+.tag3{position:absolute;right:-6px;top:-34px;transform:rotateZ(36deg) rotateX(-56deg);transform-origin:right bottom;background:var(--iv);color:var(--bur);border:2px solid var(--deep);font:700 13px "Manrope",sans-serif;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.mt{font:800 clamp(13px,2vw,26px)/1 "Syne",sans-serif;letter-spacing:-.03em}
+.ln{height:6px;border-radius:4px;background:currentColor;opacity:.35}
+.row{display:flex;gap:6%;flex:1}
+.row>*{flex:1;border-radius:6px}
+.pill{width:38%;height:14%;min-height:12px;border-radius:4px}
+.gym{background:#0a0a0a;color:#fff}
+.gym .pill{background:#fff}
+.cafe{background:#3a2216;color:#f6e3c7}
+.cafe .pill{background:#e7a45b}
+.noor{background:#f6dcd6;color:#5a1426}
+.noor .pill{background:var(--wa)}
+.xes{background:#14161c;color:#fff}
+.xes .pill{background:#4f7cff}
+.plates{display:flex;align-items:center;gap:4%;flex:1}
+.plates b{width:10%;height:70%;background:#fff;border-radius:4px}.plates b:nth-child(2){height:90%}
+.plates s{flex:1;height:8%;background:#9aa0a6}
+.cup{flex:1;display:grid;place-items:center}
+.cup b{width:34%;aspect-ratio:1.1;background:#f6e3c7;border-radius:0 0 40% 40%;position:relative}
+.cup b::after{content:"";position:absolute;right:-22%;top:18%;width:26%;height:44%;border:5px solid #f6e3c7;border-left:0;border-radius:0 50% 50% 0}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.card p{color:var(--mut)}
+.ico{width:48px;height:48px;border-radius:8px;background:var(--bur);display:grid;place-items:center}
+.ico svg{width:24px;height:24px;stroke:var(--iv);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dark{background:var(--deep);color:var(--iv)}
+.dark .lead,.dark .note{color:var(--soft)}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:40px}
+.proj{background:var(--bur);border:2px solid #20030a;border-radius:6px;padding:22px;perspective:900px}
+.tilt{position:relative;aspect-ratio:16/10;transform-style:preserve-3d;transition:transform .25s ease-out}
+.tilt .frame{box-shadow:0 22px 36px rgba(20,0,5,.5)}
+.shine{position:absolute;inset:0;border-radius:10px;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 55%)}
+.meta{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-top:20px;flex-wrap:wrap}
+.meta p{color:var(--soft);margin-top:6px;max-width:44ch}
+.chip{font-size:13px;font-weight:700;padding:5px 12px;border-radius:4px;border:1.5px solid var(--soft);color:var(--soft);white-space:nowrap;text-decoration:none}
+.chip.live{background:var(--iv);border-color:var(--iv);color:var(--bur)}
+.note{color:var(--mut);font-size:14px;margin-top:20px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}
+.step{border-top:4px solid var(--bur);padding-top:18px}
+.step p{color:var(--mut);margin-top:8px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.cream{background:var(--iv2);border-block:2px solid var(--ink)}
+.price{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.price .card.pop{background:var(--bur);color:var(--iv);box-shadow:6px 6px 0 var(--ink)}
+.price .card.pop li{color:var(--soft)}
+.amt{font:800 34px "Syne",sans-serif;white-space:nowrap;letter-spacing:-.03em}
+ul{margin:0;padding-left:20px;color:var(--mut);display:grid;gap:6px}
+.contact{background:var(--bur);color:var(--iv)}
+.contact .split{max-width:1240px;margin:0 auto}
+.contact .lead{color:var(--soft)}
+.box{background:var(--iv);color:var(--ink);border:2px solid var(--ink);border-radius:6px;padding:28px;display:grid;gap:14px;box-shadow:8px 8px 0 var(--deep)}
+.box a.btn{justify-content:center}
+.small{font-size:14px;color:var(--mut)}
+footer{background:var(--deep);color:var(--soft);padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}.scene{height:420px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.svc,.price{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.work,.split{grid-template-columns:minmax(0,1fr)}.links{display:none}.scene{height:340px;min-height:300px;margin-top:120px}.stack{width:70%}.facts{gap:20px}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.layer{animation:none}.stack,.tilt,.btn{transition:none}html{scroll-behavior:auto}}
+.about{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:center}
+.me{box-shadow:8px 8px 0 var(--bur)}
+.mono{width:72px;height:72px;border-radius:18px;background:var(--bur);color:var(--iv);display:grid;place-items:center;font:800 38px "Syne",sans-serif;margin-bottom:6px}
+@media(max-width:800px){.about{grid-template-columns:minmax(0,1fr);gap:32px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i>H</i>Hadi Codes</a>
+  <div class="links"><a href="#about">About</a><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a></div>
+  <a class="btn main" href="#contact">Get a website</a>
+</div></nav>
+
+<div class="top"><header class="hero" id="top">
+  <div>
+    <h1>Websites that bring customers to your door.<span>I build fast, modern websites and online stores for cafes, gyms, restaurants and clothing brands in Lahore.</span></h1>
+    <p class="lead">Customers can see your menu, prices and photos, then order straight to your WhatsApp. Mobile friendly, easy to find on Google, and ready in about a week.</p>
+    <div class="cta">
+      <a class="btn wa" href="https://wa.me/923057287258?text=Assalam%20o%20Alaikum%20Hadi%2C%20mujhe%20website%20chahiye."><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>Chat on WhatsApp</a>
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn" href="https://instagram.com/hadicodes_"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@hadicodes_</a>
+    </div>
+    <div class="facts"><div><b>1 week</b>typical delivery</div><div><b>100%</b>mobile friendly</div><div><b>Free</b>demo before you pay</div></div>
+  </div>
+  <div class="scene" id="scene" aria-label="Four websites floating in 3D">
+    <div class="glow"></div>
+    <div class="stack" id="stack"></div>
+  </div>
+</header></div>
+
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2>Hey, I'm Hadi.</h2>
+    <p class="lead" style="margin-top:18px">I'm a web developer from Lahore. I build clean, modern websites for local businesses: cafes, gyms, restaurants and clothing brands that deserve to be found online.</p>
+    <p class="lead" style="margin-top:14px">I started by building the website and online store for my own accessories brand, Xessories. Doing it for myself taught me what a small business actually needs: a site that looks good on a phone, loads fast and turns visitors into orders.</p>
+    <p class="lead" style="margin-top:14px">When you work with me, you talk to me directly. No agency, no middleman, and you see a free demo before you pay anything.</p>
+  </div>
+  <div class="card me">
+    <div class="mono">H</div>
+    <h3>What I focus on</h3>
+    <ul><li>Designs that feel like your brand, not a template</li><li>Mobile first, because your customers are on their phones</li><li>Ordering through WhatsApp, the way Pakistan already shops</li><li>Showing up when people search for you on Google</li></ul>
+  </div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <h2>What I build for your business</h2>
+  <p class="lead" style="margin-top:14px">Three packages that cover most local businesses. Every site is yours, hosted, and set up on Google.</p>
+  <div class="svc">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg></div><h3>Business website</h3><p>Your menu, services, timings, photos and location on one beautiful page. Perfect for cafes, gyms and salons.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-4-7.5L21 3l-1 4.5A9 9 0 0 1 21 12Z"/><path d="M8 11h8M8 15h5"/></svg></div><h3>WhatsApp ordering</h3><p>Every product gets an order button. The customer taps it and the order lands in your WhatsApp with item, size and price filled in.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16l-1.5 11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg></div><h3>Online store</h3><p>A full Shopify store with cart, Cash on Delivery and order alerts on your phone. Built for clothing and accessory brands.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="work"><div class="wrap">
+  <h2>Recent work</h2>
+  <p class="lead" style="margin-top:14px">A live store of my own and three concept sites for local businesses.</p>
+  <div class="work" id="projects"></div>
+  <p class="note">Xessories is my own live store. Iron Pulse, Chai Corner and Noor Studio are concept designs that show the style I build.</p>
+</div></section>
+
+<section class="band" id="process"><div class="wrap">
+  <h2>From first message to live website</h2>
+  <div class="steps">
+    <div class="step"><h3>Chat</h3><p>We talk on WhatsApp about your business, your customers and what you need.</p></div>
+    <div class="step"><h3>Free demo</h3><p>I make a demo with your name and photos, so you see it before you pay anything.</p></div>
+    <div class="step"><h3>Build</h3><p>You tell me what to change. I finish the pages, the order buttons and the Google setup.</p></div>
+    <div class="step"><h3>Go live</h3><p>Your site goes online with its link ready for Instagram, WhatsApp status and Google Maps.</p></div>
+  </div>
+</div></section>
+
+<section class="band cream" id="pricing"><div class="wrap">
+  <h2>Simple pricing</h2>
+  <div class="price">
+    <div class="card"><h3>Starter</h3><div class="amt">Rs 15,000</div><ul><li>One-page website</li><li>Menu or services, timings, map</li><li>WhatsApp and call buttons</li><li>Google setup</li></ul></div>
+    <div class="card pop"><h3>Business</h3><div class="amt">Rs 25,000</div><ul><li>Up to 5 pages</li><li>Photo gallery</li><li>WhatsApp order on every product</li><li>Instagram link and Google setup</li></ul></div>
+    <div class="card"><h3>Store</h3><div class="amt">Rs 40,000+</div><ul><li>Shopify online store</li><li>Cart and Cash on Delivery</li><li>Order alerts on your phone</li><li>First 20 products uploaded</li></ul></div>
+  </div>
+  <p class="note">Monthly care plan from Rs 5,000: new products, price updates and small changes.</p>
+</div></section>
+
+<section class="band contact" id="contact"><div class="split">
+  <div><h2>Good ideas, made real.</h2><p class="lead" style="margin-top:16px">Tell me about your business on WhatsApp. I will make you a free demo so you can see your website before you decide.</p></div>
+  <div class="box">
+    <a class="btn wa" id="wa" href="https://wa.me/923057287258?text=Assalam%20o%20Alaikum%20Hadi%2C%20mujhe%20apne%20business%20ke%20liye%20website%20chahiye.">Chat on WhatsApp</a>
+    <p class="small" style="text-align:center">WhatsApp 0305 728 7258</p>
+    <a class="btn" href="https://instagram.com/hadicodes_"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram @hadicodes_</a>
+    <p class="small" style="text-align:center">Replies within a few hours, every day</p>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Hadi Codes, Lahore</span><span>WhatsApp <a href="https://wa.me/923057287258">0305 728 7258</a> · Instagram <a href="https://instagram.com/hadicodes_">@hadicodes_</a></span></div></footer>
+
+<script>
+{
+const bar='<div class="bar"><i></i><i></i><i></i><u></u></div>';
+const sites={
+  gym:{cls:'gym',tag:'Iron Pulse Gym',body:'<div class="mt">IRON PULSE</div><div class="ln" style="width:60%"></div><div class="plates"><b></b><b></b><s></s><b></b><b></b></div><div class="pill"></div>'},
+  cafe:{cls:'cafe',tag:'Chai Corner',body:'<div class="mt">Chai Corner</div><div class="ln" style="width:50%"></div><div class="cup"><b></b></div><div class="pill"></div>'},
+  noor:{cls:'noor',tag:'Noor Studio',body:'<div class="mt">Noor Studio</div><div class="row"><div style="background:#8c1d3a"></div><div style="background:#d9a441"></div><div style="background:#2f5d50"></div></div><div class="pill"></div>'},
+  xes:{cls:'xes',tag:'Xessories',body:'<div class="mt">Xessories</div><div class="ln" style="width:55%"></div><div class="row"><div style="background:#262a35"></div><div style="background:#2d3446"></div><div style="background:#262a35"></div></div><div class="pill"></div>'}
+};
+const frame=k=>'<div class="frame">'+bar+'<div class="site '+sites[k].cls+'">'+sites[k].body+'</div></div>';
+const order=['xes','noor','cafe','gym'];
+const stack=document.getElementById('stack');
+stack.innerHTML=order.map((k,i)=>'<div class="layer" style="transform:translateZ('+(i*70)+'px)">'+frame(k)+'<span class="tag3">'+sites[k].tag+'</span></div>').join('');
+
+const projects=[
+  {k:'xes',name:'Xessories',type:'Shopify store',live:true,url:'https://xessories.co',text:'My own mobile accessories brand, with a website and a Shopify online store.'},
+  {k:'gym',name:'Iron Pulse Gym',type:'Concept',text:'Black and white gym site with timings, trainers, membership plans and a WhatsApp join button.'},
+  {k:'cafe',name:'Chai Corner',type:'Concept',text:'Warm cafe page with a full menu, prices, opening hours and order on WhatsApp.'},
+  {k:'noor',name:'Noor Studio',type:'Concept',text:'Clothing catalog with sizes, prices and one-tap WhatsApp orders for every suit.'}
+];
+document.getElementById('projects').innerHTML=projects.map(p=>'<article class="proj"><div class="tilt">'+frame(p.k)+'<div class="shine"></div></div><div class="meta"><div><h3>'+p.name+'</h3><p>'+p.text+'</p></div>'+(p.url?'<a class="chip live" href="'+p.url+'">Live, visit site</a>':'<span class="chip">'+p.type+'</span>')+'</div></article>').join('');
+
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still){
+  const scene=document.getElementById('scene');
+  const move=(x,y)=>{stack.style.transform='rotateX('+(56-y*14)+'deg) rotateZ('+(-36+x*18)+'deg)'};
+  window.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect();move((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});
+  let t=0;const idle=()=>{if(!matchMedia('(hover:hover)').matches){t+=.01;move(Math.sin(t)*.4,Math.cos(t*.7)*.2)}requestAnimationFrame(idle)};idle();
+  document.querySelectorAll('.proj').forEach(card=>{
+    const tilt=card.querySelector('.tilt'),sh=card.querySelector('.shine');
+    card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;tilt.style.transform='rotateY('+((x-.5)*16)+'deg) rotateX('+((.5-y)*12)+'deg) translateZ(10px)';sh.style.setProperty('--mx',x*100+'%');sh.style.setProperty('--my',y*100+'%')});
+    card.addEventListener('pointerleave',()=>{tilt.style.transform=''});
+  });
+}
+}
+</script>
+</body>
+</html>
