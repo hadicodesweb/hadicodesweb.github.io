@@ -207,7 +207,7 @@ function open(s){
  g.style.transform=`translate(${dx}px,${dy}px) scale(${sc})`;
  s.classList.add('on');ward.classList.add('dim');
  ct.textContent=p.n;cd.textContent=p.d;cp.textContent=rs(p.p);cb.href=wa(p);card.classList.add('show');
- document.getElementById('hint').textContent='tap order, or move away to hang it back';
+ document.getElementById('hint').textContent=fine?'tap order, or move away to hang it back':'tap order, or tap outside to hang it back';
 }
 function close(){if(!act)return;act.querySelector('.g').style.transform='';act.classList.remove('on');ward.classList.remove('dim');card.classList.remove('show');act=null;}
 document.querySelectorAll('.slot').forEach(s=>{
